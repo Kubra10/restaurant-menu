@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Menu</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f8f8f8;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+
+      .menu-container {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        width: 100%;
+        max-width: 1200px;
+      }
+
+      .menu-card {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgb(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.2s;
+      }
+
+      .menu-card:hover {
+        transform: scale(1.05);
+      }
+
+      .menu-image {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+      }
+
+      .menu-content {
+        padding: 15px;
+      }
+
+      .menu-title {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+      }
+
+      .menu-description {
+        font-size: 1em;
+        color: #555;
+        margin-bottom: 10px;
+      }
+
+      .menu-price {
+        font-size: 1.2em;
+        color: red;
+        font-weight: bold;
+      }
+
+      h1 {
+        padding-bottom: 15px;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Menü</h1>
+    <div class="menu-container" id="menu-container">
+      <div class="menu-card">
+        <img src="/images/indir.jpeg" alt="Pilav" class="menu-image" />
+        <div class="menu-content">
+          <div class="menu-title">Pilav</div>
+          <div class="menu-description">Ev yapımı Pilav</div>
+          <div class="menu-price">125 TL</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img src="/images/indir (1).jpeg" alt="Kebap" class="menu-image" />
+        <div class="menu-content">
+          <div class="menu-title">Kebap</div>
+          <div class="menu-description">Ev yapımı Kebap</div>
+          <div class="menu-price">325 TL</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img
+          src="/images/indir (2).jpeg"
+          alt="Dubai Çikolatası"
+          class="menu-image"
+        />
+        <div class="menu-content">
+          <div class="menu-title">Dubai Çikolatası</div>
+          <div class="menu-description">Arap Çikolatası</div>
+          <div class="menu-price">125 TL</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img
+          src="/images/indir (2).jpeg"
+          alt="Dubai Çikolatası"
+          class="menu-image"
+        />
+        <div class="menu-content">
+          <div class="menu-title">Dubai Çikolatası</div>
+          <div class="menu-description">Arap Çikolatası</div>
+          <div class="menu-price">125 TL</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img
+          src="/images/indir (2).jpeg"
+          alt="Dubai Çikolatası"
+          class="menu-image"
+        />
+        <div class="menu-content">
+          <div class="menu-title">Dubai Çikolatası</div>
+          <div class="menu-description">Arap Çikolatası</div>
+          <div class="menu-price">125 TL</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img
+          src="/images/indir (2).jpeg"
+          alt="Dubai Çikolatası"
+          class="menu-image"
+        />
+        <div class="menu-content">
+          <div class="menu-title">Dubai Çikolatası</div>
+          <div class="menu-description">Arap Çikolatası</div>
+          <div class="menu-price">125 TL</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img
+          src="/images/indir (2).jpeg"
+          alt="Dubai Çikolatası"
+          class="menu-image"
+        />
+        <div class="menu-content">
+          <div class="menu-title">Dubai Çikolatası</div>
+          <div class="menu-description">Arap Çikolatası</div>
+          <div class="menu-price">125 TL</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img
+          src="/images/indir (2).jpeg"
+          alt="Dubai Çikolatası"
+          class="menu-image"
+        />
+        <div class="menu-content">
+          <div class="menu-title">Dubai Çikolatası</div>
+          <div class="menu-description">Arap Çikolatası</div>
+          <div class="menu-price">125 TL</div>
+        </div>
+      </div>
+    </div>
+
+    <button id="add-dish-button">Yeni Yemek Ekle</button>
+
+    <div id="form-container" style="display: none">
+      <h2>Yeni Yemek Ekle</h2>
+      <form id="menu-form">
+        <input
+          type="text"
+          id="dish-name"
+          placeholder="Yemek Adı"
+          required
+        /><br />
+        <input
+          type="text"
+          id="dish-description"
+          placeholder="Açıklama"
+          required
+        /><br />
+        <input
+          type="number"
+          id="dish-price"
+          placeholder="Yemek Fiyatı"
+          required
+        /><br />
+        <input type="file" id="dish-image" accept="image/*" required /><br />
+        <input
+          type="url"
+          id="dish-image-url"
+          placeholder="Görsel Url (Opsiyonel)"
+        /><br />
+        <button type="submit">Yemek Ekle</button>
+      </form>
+    </div>
+
+    <script>
+      const menucontainer = document.getElementById("menu-container");
+      const menuForm = document.getElementById("menu-form");
+      const addDishButton = document.getElementById("add-dish-button");
+      const formContainer = document.getElementById("form-container");
+
+      addDishButton.addEventListener("click", function () {
+        formContainer.style.display = "block";
+      });
+
+      menuForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        //form alanlarından veri çekme
+        const dishName = document.getElementById("dish-name").value;
+        const dishDescription =
+          document.getElementById("dish-description").value; //yemek açıklaması
+        const dishPrice = document.getElementById("dish-price").value; //yemek fiyatı
+        const dishImageFile = document.getElementById("dish-image").files[0]; //yemek resim dosyası (kullanıcı tarafından yüklenmişse)
+        const dishImageUrl = document.getElementById("dish-image-url").value; //yemek resmi için URL
+
+        //resim dosyası varsa önce onu oku
+        if (dishImageFile) {
+          const reader = new FileReader(); //dosya okuyucu nesnesi oluşturma
+          reader.onload = function (e) {
+            //resim okunduğunda menü kartına ekleme
+            addMenuCard(dishName, dishDescription, dishPrice, e.target.result);
+          };
+          reader.readAsDataURL(dishImageFile); //resim dosyasını veri URL'si olarak okur
+        }
+        //resi dosyası yoksa url ekle
+        else if (dishImageUrl) {
+          addMenuCard(dishName, dishDescription, dishPrice, dishImageUrl);
+        }
+        //formu sıfırla ve formu izle
+        menuForm.reset();
+        formContainer.style.display = "none";
+      });
+
+      //menu kart yazımı
+      function addMenuCard(name, description, price, imageUrl) {
+        //yeni bir menu kartı oluştur
+        const menuCard = document.createElement("div");
+        menuCard.classList.add("menu-card");
+
+        //menu kart içeriğini ayarla
+        menuCard.innerHTML = `
+          <img src="${imageUrl}" alt="${name}" class="menu-image" />
+          <div class="menu-content">
+            <div class="menu-title">${name}</div>
+            <div class="menu-description">${description}</div>
+            <div class="menu-price">${price} TL</div>
+          </div>
+        `;
+        //menu kartı ana kapsayıcıya ekleme
+        menuContainer.appendChild(menuCard);
+      }
+    </script>
+  </body>
+</html>
